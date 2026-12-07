@@ -4,47 +4,49 @@ public class HomeworkTask {
     public static void main(String[] args){
         Scanner inp = new Scanner(System.in);
 
-
-        //Task 1
-        int check = 0;
-        String pass = "";
-        while (check == 0) {
-            System.out.print("Enter password: ");
-            pass = inp.next();
-            if (pass.length() >= 8 && !pass.equals(pass.toLowerCase()) && !pass.equals(pass.toUpperCase())) {
-                String nums = "0123456789";
-                int count = 0;
-                for (int i = 0; i <= 9; i++) {
-                    for (int j = 0; j < pass.length(); j++) {
-                        if (pass.charAt(j) == nums.charAt(i))
-                            count++;
-                    }
-                }
-                if (count > 0) {
-                    System.out.println("Succeed!");
-                    check++;
-                } else {
-                    System.out.println("Password should contain at least 8 characters, uppercase, lowercase and digits.");
-                    System.out.println();
-                }
-            }
-            else {
-                System.out.println("Password should contain at least 8 characters, uppercase, lowercase and digits.");
-                System.out.println();
-            }
-        }
+//
+//        //Task 1
+//        int check = 0;
+//        String pass = "";
+//        while (check == 0) {
+//            System.out.print("Enter password: ");
+//            pass = inp.next();
+//            if (pass.length() >= 8 && !pass.equals(pass.toLowerCase()) && !pass.equals(pass.toUpperCase())) {
+//                String nums = "0123456789";
+//                int count = 0;
+//                for (int i = 0; i <= 9; i++) {
+//                    for (int j = 0; j < pass.length(); j++) {
+//                        if (pass.charAt(j) == nums.charAt(i))
+//                            count++;
+//                    }
+//                }
+//                if (count > 0) {
+//                    System.out.println("Succeed!");
+//                    check++;
+//                } else {
+//                    System.out.println("Password should contain at least 8 characters, uppercase, lowercase and digits.");
+//                    System.out.println();
+//                }
+//            }
+//            else {
+//                System.out.println("Password should contain at least 8 characters, uppercase, lowercase and digits.");
+//                System.out.println();
+//            }
+//        }
 
 
         //Task2
         System.out.println();
         String shift = "JAVA";
+        System.out.println("Original: " + shift);
+        String rep = "";
         for (int i = 0; i < shift.length(); i++){
             if (shift.charAt(i) != 'Z')
-                shift.replace(shift.charAt(i), (char) ((int) pass.charAt(i) + 1));
+                rep += (char) (shift.charAt(i) + 1);
             else {
-                shift.replace(shift.charAt(i), 'A');
+                rep += 'A';
             }
         }
-        System.out.println("Shifted: " + shift);
+        System.out.println("Shifted: " + rep);
     }
 }
